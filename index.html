@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Credit-as-Event | Projeto de Formatura PCS – Poli-USP 2026</title>
+<meta name="description" content="Credit-as-Event: camada de inteligência de risco orientada a eventos para apoio ao crédito rural B2B. Projeto de Formatura em Engenharia de Computação, Escola Politécnica da USP, 2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..100,500..800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* Página acadêmica no estilo documentação, como os sites dos projetos do PCS de 2024–2025.
+   Cores do modelo oficial: faixa #B4D6D7, roxo #6600FF dos rótulos. */
+:root{color-scheme:light;
+  --ink:#1E1B3A; --muted:#5B6070; --line:#D9DCE3; --paper:#fff; --side:#F5F8F8;
+  --teal:#B4D6D7; --teal-d:#5E9A9C; --teal-l:#EEF5F5; --violet:#6600FF; --violet-soft:#EEE8FF;
+  --indigo:#241B5C; --amber:#B45F06; --amber-soft:#FDF1DF; --green:#2D6A4F; --green-soft:#E6F2EC; --mist:#F3F2F8;
+  --display:"Archivo","Arial Narrow","Liberation Sans Narrow",Arial,sans-serif;
+  --body:"Source Serif 4",Georgia,"DejaVu Serif",serif;
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--paper);color:var(--ink);font:17.5px/1.65 var(--body);-webkit-font-smoothing:antialiased}
+a{color:var(--violet);text-underline-offset:3px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--violet);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--display);font-stretch:90%;color:var(--ink);line-height:1.15;margin:0}
+
+.layout{display:grid;grid-template-columns:270px minmax(0,1fr);min-height:100vh}
+aside{background:var(--side);border-right:1px solid var(--line);position:sticky;top:0;height:100vh;overflow:auto;padding:26px 22px;display:flex;flex-direction:column;gap:22px}
+aside .brand{font:700 20px/1.15 var(--display);color:var(--ink)}
+aside .brand small{display:block;font:500 13.5px/1.35 var(--display);color:var(--muted);margin-top:6px}
+aside nav ol{list-style:none;margin:0;padding:0;counter-reset:n}
+aside nav li{counter-increment:n}
+aside nav a{display:flex;gap:10px;padding:7px 10px;border-radius:8px;text-decoration:none;color:var(--ink);font:600 15px/1.3 var(--display)}
+aside nav a::before{content:counter(n);color:var(--teal-d);font-weight:700;min-width:16px}
+aside nav li.x a::before{content:"";min-width:16px}
+aside nav a:hover,aside nav a.on{background:var(--teal-l)}
+aside nav a.on{box-shadow:inset 3px 0 0 var(--teal-d)}
+aside .ext{margin-top:auto;display:flex;flex-direction:column;gap:8px;font:600 14.5px/1.3 var(--display)}
+aside .ext a,aside .ext span{color:var(--ink);text-decoration:none;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+aside .ext span{color:var(--muted);border-style:dashed}
+
+main{padding:0 0 60px}
+.wrap{max-width:860px;padding:0 44px}
+header.title{background:linear-gradient(180deg,var(--teal-l),#fff);border-bottom:1px solid var(--line);padding:48px 0 34px;margin-bottom:10px}
+header.title .kicker{font:600 15px/1.3 var(--display);color:var(--violet);margin:0 0 12px}
+header.title h1{font-size:clamp(34px,4.4vw,50px);font-weight:800;font-stretch:80%;letter-spacing:-.01em}
+header.title .sub{font:600 clamp(19px,2vw,23px)/1.3 var(--display);font-stretch:90%;color:var(--ink);margin:12px 0 18px;max-width:40ch}
+header.title .meta{font-size:16px;color:var(--muted);margin:0}
+header.title .meta b{color:var(--ink);font-weight:600}
+
+section{padding:40px 0 6px;border-bottom:1px solid var(--line)}
+section:last-of-type{border-bottom:0}
+section h2{font-size:30px;font-weight:750;margin-bottom:14px;display:flex;gap:12px;align-items:baseline}
+section h2 .n{font-size:18px;color:var(--teal-d)}
+section h3{font-size:20px;margin:22px 0 8px}
+p{margin:0 0 14px;max-width:70ch;text-align:justify;hyphens:auto}
+.abstract{background:var(--side);border:1px solid var(--line);border-radius:12px;padding:20px 24px;margin:26px 0 8px}
+.abstract h3{margin:0 0 8px;font-size:17px;color:var(--teal-d)}
+.abstract p{font-size:16.5px;margin:0}
+.kw{font-size:15px;color:var(--muted);margin-top:10px !important}
+figure{margin:22px 0 26px}
+figure img{display:block;width:100%;height:auto;border:1px solid var(--line);border-radius:10px;background:#fff}
+figcaption{font-size:15px;color:var(--muted);text-align:center;margin-top:8px;font-style:italic}
+.rq{background:var(--violet-soft);border-radius:12px;padding:18px 22px;font-style:italic;margin:16px 0}
+.rq b{display:block;font:700 14px/1.2 var(--display);font-style:normal;color:var(--violet);margin-bottom:6px}
+table{border-collapse:collapse;width:100%;font-size:15.5px;margin:8px 0 4px}
+caption{caption-side:top;text-align:center;font-size:15px;color:var(--muted);font-style:italic;padding-bottom:8px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead th{background:var(--teal);font-family:var(--display);font-size:15px}
+tbody tr:nth-child(even){background:var(--teal-l)}
+td:first-child{font-family:var(--display);font-weight:600;white-space:nowrap}
+ul.list{margin:0 0 14px;padding-left:22px;max-width:70ch}
+ul.list li{margin-bottom:8px}
+ul.list li::marker{color:var(--teal-d)}
+.lim{background:var(--amber-soft);border-radius:12px;padding:16px 22px 6px;margin:10px 0 16px}
+.lim h3{margin:0 0 8px;color:var(--amber)}
+.lim li::marker{color:var(--amber)}
+.docs{list-style:none;margin:10px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.docs a,.docs span.doc{display:block;height:100%;padding:16px 18px;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);background:#fff}
+.docs a:hover{border-color:var(--teal-d)}
+.docs b{display:block;font:700 17px/1.3 var(--display)}
+.docs small{font-size:14.5px;color:var(--muted)}
+.docs span.doc{background:var(--side);border-style:dashed}
+.team{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px;margin-top:8px}
+.team div{border-top:3px solid var(--teal-d);padding-top:10px}
+.team div.adv{border-top-color:var(--violet)}
+.team b{display:block;font:700 17px/1.3 var(--display)}
+.team span{font-size:14.5px;color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:14px 0 4px}
+.gallery figure{margin:0}
+.gallery a{display:block}
+.gallery img{aspect-ratio:16/10;object-fit:cover;object-position:top left}
+.gallery figcaption{font-size:14px;text-align:left;margin-top:6px}
+.gcap{font-size:15px;color:var(--muted);text-align:center;font-style:italic;max-width:none}
+@media (max-width:600px){.gallery{grid-template-columns:1fr}}
+.refs p{font-size:15px;text-align:left;margin-bottom:8px}
+footer{padding:26px 0 10px;font-size:14.5px;color:var(--muted)}
+
+/* simulador */
+.sim{margin:30px 0 8px;background:var(--mist);border-radius:18px;padding:28px 28px 24px}
+.sim-head{display:flex;justify-content:space-between;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:14px}
+.sim-head h3{font-size:24px}
+.sim-head p{margin:0;font-size:15.5px;color:var(--muted)}
+.scen{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.scen button{font:600 15px/1 var(--display);font-stretch:95%;padding:10px 14px;border-radius:999px;border:1.5px solid var(--line);background:#fff;color:var(--ink);cursor:pointer}
+.scen button:hover{border-color:var(--violet)}
+.scen button[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.track{position:relative;height:190px;background:#fff;border-radius:12px;border:1px solid var(--line);overflow:hidden}
+.months{position:absolute;left:0;right:0;bottom:0;height:34px;display:grid;grid-template-columns:repeat(7,1fr);border-top:1px solid var(--line);font:600 13px/34px var(--display);color:var(--muted);text-align:center}
+.phase{position:absolute;bottom:40px;font:600 13px/1 var(--display);color:var(--green)}
+.crop{position:absolute;left:4%;right:4%;bottom:34px;height:6px;background:linear-gradient(90deg,var(--green-soft),var(--green));border-radius:3px 3px 0 0}
+.window{position:absolute;top:12px;bottom:46px;border:2px dashed var(--amber);background:rgba(253,241,223,.55);border-radius:10px;transition:left .45s ease,width .45s ease,opacity .3s}
+.window b{position:absolute;top:6px;left:10px;font:700 12.5px/1 var(--display);color:var(--amber)}
+.ev{position:absolute;top:40px;transform:translateX(-50%);background:#fff;border:2px solid var(--amber);border-radius:10px;padding:7px 10px;font:650 13.5px/1.2 var(--display);font-stretch:92%;color:var(--ink);text-align:center;max-width:150px;box-shadow:0 2px 0 rgba(180,95,6,.18);transition:left .45s ease,opacity .3s,transform .35s}
+.ev.hedge{border-color:var(--green);box-shadow:none}
+.ev::after{content:"";position:absolute;left:50%;top:100%;width:2px;height:60px;background:var(--amber);opacity:.5}
+.ev.hedge::after{background:var(--green)}
+.ev.enter{opacity:0;transform:translate(-50%,-16px)}
+@media (prefers-reduced-motion:reduce){.ev,.window{transition:none}}
+.result{display:grid;grid-template-columns:1.3fr 1fr 1.3fr;gap:16px;margin-top:18px}
+.result > div{background:#fff;border-radius:12px;padding:14px 16px;border:1px solid var(--line)}
+.result h4{margin:0 0 6px;font:700 14px/1.2 var(--display);color:var(--muted)}
+.result p{margin:0;font-size:16.5px;line-height:1.45}
+.meter{display:flex;gap:4px;margin-top:4px}
+.meter i{flex:1;height:10px;border-radius:3px;background:var(--line)}
+.meter[data-l="1"] i:nth-child(-n+1){background:var(--green)}
+.meter[data-l="2"] i:nth-child(-n+2){background:#C9A227}
+.meter[data-l="3"] i:nth-child(-n+3){background:var(--amber)}
+.meter[data-l="4"] i{background:#B42318}
+.lvl{font:700 16px/1.3 var(--display);margin-top:8px;display:block}
+.note{font-size:14.5px;color:var(--muted);margin-top:12px}
+
+
+.sim{margin:16px 0 10px}
+.sim p{text-align:left}
+.sim-head{display:none}
+.track{height:200px}
+.ev.alt{top:100px}
+.ev.alt::after{height:34px}
+
+@media (max-width:980px){
+  .layout{grid-template-columns:1fr}
+  aside{position:sticky;top:0;z-index:5;height:auto;padding:10px 14px;flex-direction:row;align-items:center;gap:12px;border-right:0;border-bottom:1px solid var(--line)}
+  aside .brand small,aside .ext{display:none}
+  aside .brand{font-size:16px;white-space:nowrap;flex:none}
+  aside nav{flex:1}
+  aside nav{overflow-x:auto}
+  aside nav ol{display:flex;gap:2px}
+  aside nav li{flex:none}
+  aside nav a{white-space:nowrap;padding:6px 8px;font-size:14px}
+  aside nav a::before{display:none}
+  .wrap{padding:0 20px}
+}
+@media (max-width:600px){
+  body{font-size:16.5px}
+  p{text-align:left}
+  td:first-child{white-space:normal}
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<aside>
+  <div class="brand">Credit-as-Event<small>Projeto de Formatura 2026<br>PCS · Escola Politécnica da USP</small></div>
+  <nav aria-label="Seções">
+    <ol>
+      <li><a href="#introducao">Introdução</a></li>
+      <li><a href="#objetivo">Objetivo</a></li>
+      <li><a href="#metodologia">Metodologia</a></li>
+      <li><a href="#arquitetura">Arquitetura</a></li>
+      <li><a href="#resultados">Resultados</a></li>
+      <li><a href="#discussao">Discussão</a></li>
+      <li><a href="#conclusoes">Conclusões</a></li>
+      <li class="x"><a href="#demonstracao">Demonstração</a></li>
+      <li class="x"><a href="#documentos">Documentos</a></li>
+      <li class="x"><a href="#equipe">Equipe</a></li>
+      <li class="x"><a href="#referencias">Referências</a></li>
+    </ol>
+  </nav>
+  <div class="ext">
+    <span>Monografia: 08/12</span>
+    <a href="docs/poster.pdf">Pôster (PDF)</a>
+  </div>
+</aside>
+
+<main>
+<header class="title">
+  <div class="wrap">
+    <p class="kicker">Projeto de Formatura 2026 – Engenharia de Computação, Escola Politécnica da USP</p>
+    <h1>Credit-as-Event</h1>
+    <p class="sub">Camada de inteligência de risco orientada a eventos para apoio ao crédito rural B2B</p>
+    <p class="meta">Adrian Matheus Oliveira, Felipe Soria Golghetto, Rafael Morais Bueno de Camargo<br>Orientador: <b>Prof. Dr. Reginaldo Arakaki</b></p>
+  </div>
+</header>
+
+<div class="wrap">
+  <div class="abstract">
+    <h3>Resumo</h3>
+    <p>Este trabalho apresenta o desenho e a implementação parcial de uma camada de inteligência de risco para crédito rural orientada a eventos. O protótipo organiza o fluxo em três módulos: ingestão de dados e geração de cenários, correlação de eventos por Complex Event Processing (CEP) e decisão de crédito apoiada por scorecard e aprendizado de máquina. Os resultados demonstram a viabilidade técnica de emitir sinais de risco, priorizar a revisão manual e propor condições de crédito de forma contextualizada, mantendo a decisão final com o analista.</p>
+    <p class="kw"><b>Palavras-chave:</b> crédito rural; arquitetura orientada a eventos; complex event processing; inteligência artificial; análise de risco; revendas de insumos.</p>
+  </div>
+
+  <section id="introducao">
+    <h2><span class="n">1</span>Introdução</h2>
+    <p>A análise de crédito rural depende não apenas da situação financeira do produtor, mas também da safra, da produtividade, das garantias, do território e do mercado. Na prática, esse processo ainda é conduzido com planilhas, pareceres e revisões periódicas. Uma estiagem, uma queda abrupta no preço da soja ou um aumento do custo de insumos podem alterar a capacidade de pagamento antes da próxima revisão formal do crédito.</p>
+    <p>Ao mesmo tempo, aumentou a disponibilidade de dados públicos, como os microdados do crédito rural e do Proagro do Banco Central e o Zoneamento Agrícola de Risco Climático (ZARC), e de fontes digitais de clima, cotações e imagens de satélite. Arquiteturas orientadas a eventos e técnicas de CEP permitem integrar esses fluxos e detectar padrões relevantes em tempo quase real (LUCKHAM, 2002; HOHPE; WOOLF, 2003).</p>
+    <div class="rq"><b>Pergunta de pesquisa</b>Como um protótipo baseado em arquitetura orientada a eventos pode combinar dados públicos do crédito rural, sinais externos do agronegócio e insumos do fluxo tradicional de análise para apoiar a atualização e a contextualização das análises de crédito rural em cenários controlados?</div>
+  </section>
+
+  <section id="objetivo">
+    <h2><span class="n">2</span>Objetivo</h2>
+    <p>Desenvolver e avaliar, em nível de protótipo, uma camada de inteligência de risco orientada a eventos para apoio à análise de crédito rural, integrando dados do fluxo tradicional de crédito, bases públicas do crédito rural brasileiro, fontes externas de clima e mercado, processamento de eventos complexos e modelos de inteligência artificial.</p>
+    <p>O escopo é deliberadamente delimitado: o objetivo não é substituir o analista nem entregar uma plataforma de produção, mas demonstrar a viabilidade técnica e conceitual de uma camada de apoio à decisão.</p>
+  </section>
+
+  <section id="metodologia">
+    <h2><span class="n">3</span>Metodologia</h2>
+    <p>O trabalho adota uma abordagem aplicada e exploratória, com elementos de <i>design science</i>: parte de um problema prático, propõe um artefato de software e avalia sua coerência com os objetivos. Materiais reais de análise de crédito, cedidos de forma confidencial, foram usados apenas para elicitação do domínio; os experimentos utilizam dados públicos e cenários sintéticos reproduzíveis por <i>seed</i>.</p>
+    <figure><img src="img/fig_metodologia.png" alt="Seis etapas: revisão bibliográfica, elicitação do domínio, dados públicos, modelagem UML e BPMN, protótipo incremental e validação por cenários."><figcaption>Figura 1 – Etapas da metodologia</figcaption></figure>
+  </section>
+
+  <section id="arquitetura">
+    <h2><span class="n">4</span>Arquitetura da solução</h2>
+    <p>O protótipo foi desenvolvido em um monorepo com três <i>workspaces</i> e um pacote de contratos compartilhados, integrados por Kafka com publicação durável e recuperação. O WS1 (Go) ingere clima, cotações, notícias (incluindo CONAB e MAPA), ZARC e NDVI calculado sobre o perímetro da fazenda a partir de imagens Sentinel-2 (Copernicus Data Space), e gera cenários sintéticos; o WS2 (Go) aplica oito regras de detecção (queda de preço, estiagem, clima da fazenda, choque de custo, contexto geopolítico, ZARC, pressão de preço na curva a termo e custo de crédito) e uma regra de correlação que, na janela padrão de 72 horas, combina estiagem e queda de preço da mesma exposição de cultivo, proposta e versão da ficha em um sinal crítico com revisão manual obrigatória; o WS3 combina o sinal com scorecard, garantias e um modelo de ML em Python, produzindo uma recomendação condicional. Os módulos não se chamam diretamente: publicam e consomem tópicos de eventos, sinais de crédito e decisões no Kafka. Um <i>read model</i> consome esses três tipos de mensagem e monta as consultas da Mesa de Crédito Rural (Next.js), onde o analista registra o parecer como evento auditável.</p>
+    <figure><img src="img/fig_arquitetura.png" alt="Diagrama: fontes externas alimentam o WS1; WS1, WS2 e WS3 publicam e consomem eventos, sinais de crédito e decisões no Apache Kafka; o read model consome os três tópicos e alimenta a Mesa de Crédito, onde o analista registra o parecer."><figcaption>Figura 2 – Arquitetura do Credit-as-Event</figcaption></figure>
+  </section>
+
+  <section id="resultados">
+    <h2><span class="n">5</span>Resultados</h2>
+    <p style="text-align:left">Foram implementados seis cenários sintéticos (NORMAL, SECA, QUEDA_COMMODITY, CHOQUE_CUSTO, COMBINADO e PROTEGIDO_POR_HEDGE), oito regras individuais de detecção e uma regra de correlação no CEP. Os testes verificam o efeito esperado de cada cenário. Na execução de referência do fluxo ponta a ponta, sete eventos resultaram em um sinal e uma decisão encaminhada ao analista.</p>
+    <table>
+      <caption>Tabela 1 – Cenários sintéticos e comportamento verificado nos testes</caption>
+      <thead><tr><th scope="col">Cenário</th><th scope="col">Comportamento verificado</th></tr></thead>
+      <tbody>
+        <tr><td>SECA</td><td>Reduz produção e receita estimadas</td></tr>
+        <tr><td>QUEDA_COMMODITY</td><td>Reduz a receita da parcela sem proteção de preço</td></tr>
+        <tr><td>CHOQUE_CUSTO</td><td>Eleva o custo de produção</td></tr>
+        <tr><td>PROTEGIDO_POR_HEDGE</td><td>A parcela com hedge reduz a perda da queda de preço</td></tr>
+        <tr><td>COMBINADO</td><td>Estiagem e queda de preço da mesma exposição em até 72 h geram sinal crítico com revisão manual</td></tr>
+      </tbody>
+    </table>
+    <figure><img src="img/fig_cep.png" alt="Duas linhas do tempo em horas: estiagem e queda de preço com 48 horas de intervalo caem na janela de 72 horas e geram sinal crítico; com 84 horas de intervalo ficam fora da janela e não se combinam."><figcaption>Figura 3 – Correlação no CEP com a janela padrão de 72 h (ilustrativo)</figcaption></figure>
+    <h3>5.1 Protótipo: Mesa de Crédito Rural</h3>
+    <p style="text-align:left">Telas capturadas do protótipo em execução, com dados de demonstração. A interface acompanha os eventos recebidos, os alertas emitidos pelo CEP, a pauta de análise e as decisões, e exige parecer humano fundamentado quando há sinal crítico. Todos os dados exibidos são fictícios.</p>
+    <div class="gallery">
+      <figure><a href="img/telas/eventos.png" target="_blank" rel="noopener"><img src="img/telas/eventos.png" alt="Eventos recebidos: preço, juros, ZARC e estiagem"></a><figcaption>(a) Eventos recebidos: preço, juros, ZARC e estiagem</figcaption></figure>
+      <figure><a href="img/telas/alertas.png" target="_blank" rel="noopener"><img src="img/telas/alertas.png" alt="Histórico de alertas do CEP por proposta"></a><figcaption>(b) Histórico de alertas do CEP por proposta</figcaption></figure>
+      <figure><a href="img/telas/pauta.png" target="_blank" rel="noopener"><img src="img/telas/pauta.png" alt="Pauta de análise com indicador de triagem"></a><figcaption>(c) Pauta de análise com indicador de triagem</figcaption></figure>
+      <figure><a href="img/telas/proposta.png" target="_blank" rel="noopener"><img src="img/telas/proposta.png" alt="Análise de proposta: verificações antes do parecer"></a><figcaption>(d) Análise de proposta: verificações antes do parecer</figcaption></figure>
+      <figure><a href="img/telas/decisoes.png" target="_blank" rel="noopener"><img src="img/telas/decisoes.png" alt="Fila de decisões das propostas"></a><figcaption>(e) Fila de decisões das propostas</figcaption></figure>
+      <figure><a href="img/telas/decisao_revisao.png" target="_blank" rel="noopener"><img src="img/telas/decisao_revisao.png" alt="Decisão em revisão manual: sinal, base da recomendação e parecer"></a><figcaption>(f) Decisão em revisão manual: sinal, base da recomendação e parecer</figcaption></figure>
+    </div>
+    <p class="gcap">Figura 4 – Telas da Mesa de Crédito Rural (dados sintéticos). Clique para ampliar.</p>
+
+  </section>
+
+  <section id="discussao">
+    <h2><span class="n">6</span>Discussão</h2>
+    <ul class="list">
+      <li><b>Validação estrutural:</b> ingestão, CEP e decisão estão separados em módulos com contratos compartilhados, executáveis localmente.</li>
+      <li><b>Validação funcional:</b> o fluxo é rastreável do evento de origem ao parecer humano, incluindo revisão manual por sinal crítico e por cobertura insuficiente de garantias.</li>
+      <li><b>Validação conceitual:</b> os componentes refletem as dimensões observadas nas planilhas e políticas reais: cadastro e patrimônio, produção, finanças, garantias e alçadas.</li>
+      <li><b>Modelo de ML:</b> a regressão logística atingiu 94,5% de concordância com o rótulo sintético em 400 exemplos de validação. Como o rótulo deriva de uma pontuação também presente nas entradas, o resultado mede a aproximação dessa regra e não capacidade preditiva de inadimplência.</li>
+    </ul>
+    <div class="lim">
+      <h3>Limitações</h3>
+      <ul class="list">
+        <li>Não há base real de inadimplência; a avaliação é funcional e conceitual, sem validação preditiva.</li>
+        <li>Parte da demonstração usa dados sintéticos e substitutos locais de fontes externas.</li>
+        <li>A camada territorial cruza o perímetro (fictício) com unidades de conservação, embargos do IBAMA e terras indígenas; CAR, Cadastro de Empregadores do MTE e Moratória da Soja permanecem como diligências manuais.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="conclusoes">
+    <h2><span class="n">7</span>Conclusões</h2>
+    <p>O trabalho demonstra a viabilidade técnica e a coerência conceitual de uma camada de inteligência de risco orientada a eventos para o crédito rural. O melhor enquadramento da solução é o de um assistente de análise de risco, e não o de um modelo que substitui o analista. As bases públicas brasileiras sustentam a contextualização territorial e o monitoramento de eventos, mas a validação plena de um modelo de inadimplência exige dados privados de pagamento.</p>
+    <p>Como trabalhos futuros, destacam-se a consolidação do pipeline de SICOR, Proagro e ZARC, a ampliação da camada geoespacial (CAR e glebas), a revisão do experimento de ML, a validação com dados privados sob controles de privacidade e a calibração do simulador com especialistas.</p>
+  </section>
+
+  <section id="demonstracao">
+    <h2>Demonstração interativa</h2>
+    <p>Ilustração simplificada do comportamento do motor CEP nos cenários sintéticos do protótipo. Escolha um cenário para ver os eventos na linha da safra e o encaminhamento resultante.</p>
+<div class="sim" id="simulador">
+      <div class="sim-head">
+        <h3>Como um evento vira sinal de risco</h3>
+        <p>Escolha um cenário. Ilustração simplificada dos cenários sintéticos do protótipo.</p>
+      </div>
+      <div class="scen" role="group" aria-label="Cenários">
+        <button type="button" data-s="normal">Normal</button>
+        <button type="button" data-s="seca">Seca</button>
+        <button type="button" data-s="preco">Queda de preço</button>
+        <button type="button" data-s="custo">Choque de custo</button>
+        <button type="button" data-s="combinado" aria-pressed="true">Combinado</button>
+        <button type="button" data-s="hedge">Protegido por hedge</button>
+        <button type="button" data-s="falso">Falso alarme</button>
+      </div>
+      <div class="track" aria-hidden="true">
+        <div class="window" id="win"><b>janela do CEP</b></div>
+        <div id="events"></div>
+        <span class="phase" style="left:8%">plantio</span>
+        <span class="phase" style="right:6%">colheita</span>
+        <div class="crop"></div>
+        <div class="months"><span>set</span><span>out</span><span>nov</span><span>dez</span><span>jan</span><span>fev</span><span>mar</span></div>
+      </div>
+      <div class="result" aria-live="polite">
+        <div><h4>O que o motor de eventos vê</h4><p id="r-cep"></p></div>
+        <div><h4>Nível de risco do sinal</h4><div class="meter" id="r-meter"><i></i><i></i><i></i><i></i></div><span class="lvl" id="r-lvl"></span></div>
+        <div><h4>O que chega ao analista</h4><p id="r-out"></p></div>
+      </div>
+      <p class="note">Os níveis ilustram o comportamento descrito na monografia; não são resultados de uma carteira real.</p>
+    </div>
+  </section>
+
+  <section id="documentos">
+    <h2>Documentos</h2>
+    <ul class="docs">
+      <li><span class="doc"><b>Monografia</b><small>Disponível após a entrega de 08/12/2026.</small></span></li>
+      <li><a href="docs/poster.pdf"><b>Pôster</b><small>Pôster do projeto (PDF).</small></a></li>
+      <li><a href="docs/press-release.pdf"><b>Press release</b><small>Divulgação do projeto (PDF).</small></a></li>
+      <li><span class="doc"><b>Vídeo de demonstração</b><small>Disponível após 09/12/2026.</small></span></li>
+    </ul>
+  </section>
+
+  <section id="equipe">
+    <h2>Equipe</h2>
+    <div class="team">
+      <div><b>Adrian Matheus Oliveira</b><span>Engenharia de Computação</span></div>
+      <div><b>Felipe Soria Golghetto</b><span>Engenharia de Computação</span></div>
+      <div><b>Rafael Morais Bueno de Camargo</b><span>Engenharia de Computação</span></div>
+      <div class="adv"><b>Prof. Dr. Reginaldo Arakaki</b><span>Orientador – PCS</span></div>
+    </div>
+    <p style="margin-top:18px;font-size:15px;color:var(--muted)">Departamento de Engenharia de Computação e Sistemas Digitais (PCS), Escola Politécnica da Universidade de São Paulo. PCS3860 – Projeto de Formatura II, 2026.</p>
+  </section>
+
+  <section id="referencias" class="refs">
+    <h2>Referências</h2>
+    <p>BANCO CENTRAL DO BRASIL. <i>Matriz de Dados do Crédito Rural (SICOR/Olinda)</i>. Brasília, 2026.</p>
+    <p>BANCO CENTRAL DO BRASIL. <i>Tabelas e microdados do crédito rural e do Proagro</i>. Brasília, 2026.</p>
+    <p>HOHPE, G.; WOOLF, B. <i>Enterprise Integration Patterns: Designing, Building, and Deploying Messaging Solutions</i>. Boston: Addison-Wesley, 2003.</p>
+    <p>LESSMANN, S. et al. Benchmarking state-of-the-art classification algorithms for credit scoring: an update of research. <i>European Journal of Operational Research</i>, v. 247, n. 1, p. 124–136, 2015.</p>
+    <p>LUCKHAM, D. C. <i>The Power of Events: An Introduction to Complex Event Processing in Distributed Enterprise Systems</i>. Boston: Addison-Wesley, 2002.</p>
+    <p>MINISTÉRIO DA AGRICULTURA E PECUÁRIA. <i>Zoneamento Agrícola de Risco Climático</i>. Brasília, 2026.</p>
+    <p>PATKI, N.; WEDGE, R.; VEERAMACHANENI, K. The Synthetic Data Vault. In: IEEE DSAA. Montreal, 2016.</p>
+    <p>QUEIROZ, G. R. et al. <i>Monitoramento de Operações de Crédito Rural por meio de Geotecnologias</i>. São José dos Campos, 2024.</p>
+    <p>THOMAS, L. C.; CROOK, J. N.; EDELMAN, D. B. <i>Credit Scoring and Its Applications</i>. 2. ed. Philadelphia: SIAM, 2017.</p>
+  </section>
+
+  <footer>Credit-as-Event – Projeto de Formatura 2026, Escola Politécnica da USP. Protótipo acadêmico: não realiza concessão de crédito real.</footer>
+</div>
+</main>
+</div>
+
+<script>
+(function(){
+  // posições em % da largura da safra (set → mar)
+  var S = {
+    normal:{ev:[], win:null, cep:"Nenhum evento relevante detectado na janela.", l:1, lvl:"Baixo", out:"A análise segue pelo scorecard tradicional, sem ajuste por eventos."},
+    seca:{ev:[["Estiagem + NDVI em queda",42]], win:[30,30], cep:"Estiagem confirmada por chuva e índice de vegetação: produção e receita estimadas caem.", l:2, lvl:"Médio", out:"Sinal de risco climático com os fatores envolvidos; prioridade de revisão sobe."},
+    preco:{ev:[["Queda abrupta da soja",55]], win:[43,30], cep:"Variação negativa da cotação acima do limiar: a receita sem proteção cai.", l:2, lvl:"Médio", out:"Sinal de preço; condições propostas recalculadas para análise humana."},
+    custo:{ev:[["Alta do fertilizante",22]], win:[10,30], cep:"Custo de insumos acima do limiar: custo por hectare sobe e a margem cai.", l:2, lvl:"Médio", out:"Sinal de custo com impacto estimado no fluxo de caixa da safra."},
+    combinado:{ev:[["Estiagem + NDVI em queda",38],["Queda abrupta da soja",58]], win:[28,40], cep:"Dois eventos na mesma janela: o CEP correlaciona e eleva a severidade.", l:3, lvl:"Alto", out:"Revisão manual obrigatória; limite e prazo recalculados como recomendação condicional."},
+    hedge:{ev:[["Queda abrupta da soja",55],["Parte da produção com hedge",76,1]], win:[43,40], cep:"Queda de preço detectada, mas a parcela protegida por hedge reduz a perda de receita.", l:1, lvl:"Baixo", out:"Impacto reduzido; o caso segue monitorado, sem prioridade elevada."},
+    falso:{ev:[["Estiagem + NDVI em queda",16],["Queda abrupta da soja",84]], win:[40,26], cep:"Os mesmos eventos, mas distantes no tempo: fora da janela, não se combinam.", l:2, lvl:"Médio", out:"Sinais isolados; evita-se um falso alarme de severidade alta."}
+  };
+  var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var evBox = document.getElementById("events"), win = document.getElementById("win");
+  function show(key){
+    var s = S[key];
+    document.querySelectorAll(".scen button").forEach(function(b){b.setAttribute("aria-pressed", b.dataset.s===key ? "true":"false");});
+    if(s.win){ win.style.opacity=1; win.style.left=(4+s.win[0]*0.92)+"%"; win.style.width=(s.win[1]*0.92)+"%"; }
+    else { win.style.opacity=0; }
+    evBox.innerHTML="";
+    s.ev.forEach(function(e,i){
+      var d=document.createElement("div"); d.className="ev"+(e[2]?" hedge":"")+(i%2?" alt":"")+(reduce?"":" enter");
+      d.style.left=(4+e[1]*0.92)+"%"; d.textContent=e[0]; evBox.appendChild(d);
+      if(!reduce) setTimeout(function(){ d.classList.remove("enter"); }, 60+i*160);
+    });
+    document.getElementById("r-cep").textContent=s.cep;
+    document.getElementById("r-meter").dataset.l=s.l;
+    document.getElementById("r-lvl").textContent=s.lvl;
+    document.getElementById("r-out").textContent=s.out;
+  }
+  document.querySelectorAll(".scen button").forEach(function(b){ b.addEventListener("click", function(){ show(b.dataset.s); }); });
+  show("combinado");
+})();
+</script>
+<script>
+{
+  const links = [...document.querySelectorAll("aside nav a")];
+  const secs = links.map(a => document.querySelector(a.getAttribute("href")));
+  const io = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting) {
+        links.forEach(a => a.classList.toggle("on", a.getAttribute("href") === "#" + e.target.id));
+      }
+    });
+  }, { rootMargin: "-30% 0px -60% 0px" });
+  secs.forEach(s => s && io.observe(s));
+}
+</script>
+</body>
+</html>
