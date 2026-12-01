@@ -7,18 +7,18 @@ Página estática (um `index.html` + PDFs em `docs/`), pronta para o GitHub Page
 Use um repositório **público e separado** só para o site. O repositório do protótipo contém
 materiais confidenciais de crédito (`docs/real-credit-sheets/`) e não deve ficar público.
 
-1. No GitHub, crie o repositório público `credit-as-event_site` (sem README).
+1. No GitHub, crie o repositório público `credit-as-event` (sem README).
 2. Envie o conteúdo desta pasta (incluindo `.nojekyll`):
    ```bash
    cd site
    git init -b main
    git add .
    git commit -m "Site do projeto Credit-as-Event"
-   git remote add origin https://github.com/SEU_USUARIO/credit-as-event_site.git
+   git remote add origin https://github.com/SEU_USUARIO/credit-as-event.git
    git push -u origin main
    ```
 3. Em **Settings → Pages**, escolha *Deploy from a branch*, branch `main`, pasta `/ (root)`.
-4. Em 1–2 minutos o site fica em `https://SEU_USUARIO.github.io/credit-as-event_site/`.
+4. Em 1–2 minutos o site fica em `https://SEU_USUARIO.github.io/credit-as-event/`.
    Esse é o link a entregar no e-Disciplinas até 01/12.
 
 ## Atualizar depois
